@@ -48,3 +48,8 @@ Every user input flows through:
 
 ### Stage 3:
 *(Write your Stage 3 goals/notes here)*
+
+---
+
+## 6. Model Setup (Required)
+> **Note:** Before running BMO, you must download at least one LLM model (`Qwen2.5-0.5B-Instruct` or `Qwen3.5-0.8B`) by running `download_models.bat` in the project root.
