@@ -1,8 +1,7 @@
-# BMO — Offline Companion Robot for Autism & Communication Support
+# BMO Local AI Companion — Technical Handoff & Architecture Guide
 
-**BMO** is a 100% offline companion robot built to run locally on a **Raspberry Pi 4 (2GB RAM)**—zero internet, zero cloud dependencies. Designed with a human-first goal: supporting individuals on the autism spectrum or those with communication challenges through calm, short, and clear responses, paired with BMO's voice and animated face.
-
-To keep latency low on constrained hardware, simple or routine prompts are handled directly in code (`router` and `bank`) without waiting on the language model, while open-ended or complex prompts route cleanly to `llama-server`.
+> **مقدمة بالدارجة الجزائرية:**
+> السلام خويا، هادا هو المشروع تاعنا **BMO** — روبو رفيق ذكي يخدم 100% أوفلاين على **Raspberry Pi 4 (2GB RAM)** بلا ما يحتاج إنترنت ولا سحابة. الهدف تاعو إنساني: نعاونو بيه الناس اللي عندهم توحد ولا صعوبة في التواصل، بكلام هادي، قصير، وواضح، مع صوت BMO ووجه متحرك. الكود مخدوم بحيث الحوايج الساهلة يجاوب عليها الكود ديريكت (`router` و `bank`) باش ما يتعطلش الـ LLM، والباقي يروح لـ `llama-server`. لتحت تلقى الشرح التقني كامل بالإنجليزية.
 
 ---
 
@@ -22,7 +21,7 @@ Every user input flows through:
 3. **`reply_cache.json` (`[cache]`):** Normalized-key cache for non-memory, non-joke/song queries.
 4. **`llm_client.py` (`[llm]`):** Streaming SSE (`UTF-8`) to `http://127.0.0.1:8080/v1/chat/completions` with a fixed system prompt + 3 few-shot examples + last 2 exchanges. Sentences are split incrementally and sent to `tts.py` so speaking starts on the first completed sentence.
 
-## 3. Repository Structure
+## 3. File Map (`D:\BMO_TEST\`)
 - `config.json` & `scripts/config.py`: Central configuration + `BMO_*` env overrides.
 - `scripts/bmo_v6.py` & `scripts/bmo_v6_bank.py`: Main state machine (`BOOT -> IDLE -> LISTENING -> TRANSCRIBING -> THINKING -> SPEAKING -> IDLE`, plus `SLEEP` & `ERROR`).
 - `scripts/tts.py`: `PiperVoice.load()` wrapper + `cache_tts/` (SHA-1 key, max 60 files / 20 MB).
@@ -39,16 +38,18 @@ Every user input flows through:
 
 ---
 
-## 5. Project Roadmap
+## 5. Next 3 Development Stages (مساحة مخصصة للمراحل الثلاث القادمة)
 
-### Stage 1: Software Optimization & Local LLM Benchmarking
-هنايا نركزو على الـ **Optimization** وكيفاه نمشو الـ **Local Agent** بفعالية أكثر، ونجربو الأفكار فوق **Raspberry Pi**:
-- نكثرو من الـ **Templates** (`router` و `bank`) اللي تتعاود بزاف باش تخدم كـ **Cache** سريع بلا ما نعيطو للـ LLM.
-- نجربو **Qwen 3.5 0.8B**.
-- نجربو **Qwen 2.5 0.5B** ونقارنو السرعة واستهلاك الـ RAM بيناتهم.
+### Stage 1:
+*(Write your Stage 1 goals/notes here)*
 
-### Stage 2: Hardware Assembly & System Integration
-نركبو الـ **Hardware** (الرازبيري، الشاشة، المايك، الباف، والأزرار) ونطبقو فيه الكود والأفكار تاعنا.
+### Stage 2:
+*(Write your Stage 2 goals/notes here)*
 
-### Stage 3: Enclosure 3D Printing, Agent Tuning & Field Testing
-نطبعو الهيكل بالـ **3D Printing**، نزيدو نعدّلو ونضبطو سلوك الـ **Agent** باش يولي سلس، ونديرو بزاف **Tests** باش نتأكدو بلي يخدم بلا مشاكل.
+### Stage 3:
+*(Write your Stage 3 goals/notes here)*
+
+---
+
+## 6. Model Setup (Required)
+> **Note:** Before running BMO, you must download at least one LLM model (`Qwen2.5-0.5B-Instruct` or `Qwen3.5-0.8B`) by running `download_models.bat` in the project root.
