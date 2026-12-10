@@ -1,0 +1,33 @@
+# BMO llama-server for Raspberry Pi 4 (2GB). Paths are examples: setup_pi.sh rewrites
+# /home/pi and User=pi for your user. If the service refuses to start, comment out the
+# "hardening" lines one by one (most likely IPAddressDeny/ProtectSystem) to find the culprit.
+[Unit]
+Description=BMO llama.cpp server (localhost only)
+After=local-fs.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/bmo
+ExecStart=/home/pi/bmo/bin/llama-server -m /home/pi/bmo/models/qwen2.5-0.5b-instruct-q4_k_m.gguf -c 1024 -t 4 -np 1 -b 256 --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=3
+
+# memory: soft limit first (kernel reclaims), hard limit as the last guard
+MemoryHigh=800M
+MemoryMax=1000M
+
+# hardening: the server only needs to read the model and talk on localhost
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

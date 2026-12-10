@@ -1,0 +1,17 @@
+bin/
+models/
+venv312/
+venv_piper/
+py312/
+downloads/
+cache_tts/
+logs/
+*.zip
+*.rar
+*.exe
+*.dll
+*.gguf
+*.onnx
+*.bin
+*.wav
+__pycache__/

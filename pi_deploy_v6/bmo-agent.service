@@ -1,0 +1,22 @@
+# Example systemd unit for BMO v6 Headless Agent on Raspberry Pi 4
+[Unit]
+Description=BMO v6 Voice Agent (Headless)
+After=bmo-llama.service
+Requires=bmo-llama.service
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=audio gpio
+WorkingDirectory=/home/pi/bmo
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 1; done; exit 1'
+ExecStart=/home/pi/bmo/venv/bin/python /home/pi/bmo/scripts/bmo_v6.py --headless
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/pi/bmo/logs /home/pi/bmo/cache_tts
+
+[Install]
+WantedBy=multi-user.target

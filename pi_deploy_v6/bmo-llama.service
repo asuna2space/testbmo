@@ -1,0 +1,17 @@
+# Example systemd unit for llama-server on Raspberry Pi 4 (adjust paths as needed)
+[Unit]
+Description=BMO llama.cpp Server
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/bmo
+ExecStart=/home/pi/bmo/bin/llama-server -m /home/pi/bmo/models/qwen2.5-0.5b-instruct-q4_k_m.gguf -c 1024 -t 4 -np 1 -b 256 --keep -1 --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=3
+MemoryMax=900M
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

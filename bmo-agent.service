@@ -1,0 +1,28 @@
+# !!! DO NOT ENABLE YET !!!
+# chat_bmo_v5.py is an interactive terminal program (it reads from the keyboard). Under systemd
+# there is no keyboard, so it would exit immediately. Enable this only after the agent has a
+# non-interactive entry point (voice loop / buttons). Until then run it by hand over SSH:
+#     cd ~/bmo/scripts && python3 chat_bmo_v5.py
+[Unit]
+Description=BMO agent (template - needs a non-interactive entry point)
+After=bmo-llama.service
+Requires=bmo-llama.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/bmo/scripts
+Environment=BMO_URL=http://127.0.0.1:8080
+Environment=BMO_SIM_TPS=0
+# wait until llama-server has finished loading the model (After= only waits for process start)
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 90); do curl -sf http://127.0.0.1:8080/health >/dev/null && exit 0; sleep 1; done; exit 1'
+ExecStart=/usr/bin/python3 /home/pi/bmo/scripts/chat_bmo_v5.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/pi/bmo/logs
+
+[Install]
+WantedBy=multi-user.target
