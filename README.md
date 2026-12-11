@@ -62,7 +62,7 @@ Every user input flows through:
 
 ### Stage 2: Hardware Assembly & System Integration
 نركبو الـ **Hardware** (الرازبيري، الشاشة، المايك، الباف، والأزرار) ونطبقو فيه الكود والأفكار تاعنا.
-
+-فكرة ميني قيمز
 ### Stage 3: Enclosure 3D Printing, Agent Tuning & Field Testing
 نطبعو الهيكل بالـ **3D Printing**، نزيدو نعدّلو ونضبطو سلوك الـ **Agent** باش يولي سلس، ونديرو بزاف **Tests** باش نتأكدو بلي يخدم بلا مشاكل.
 
